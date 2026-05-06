@@ -1,0 +1,37 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgres"
+  name: "newscrawl"
+
+minio:
+  endpoint: "localhost:9000"
+  access_key: "minioadmin"
+  secret_key: "minioadmin"
+  bucket: "news-thumbnails"
+  use_ssl: false
+  # Set to true to use local filesystem instead of MinIO
+  use_local: true
+  local_path: "./data/storage"
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 0
+  enabled: true
+
+signer:
+  secret: "your-hmac-secret-key-change-in-production"
+  url_ttl_hours: 2
+
+image:
+  max_size_mb: 5
+  timeout_seconds: 5
+  thumbnail_width: 400
+  default_image: "default-news.jpg"
